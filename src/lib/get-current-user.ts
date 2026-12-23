@@ -1,0 +1,20 @@
+import "server-only"
+
+import { auth } from "@/auth"
+import { redirect } from "next/navigation"
+
+export async function getCurrentUser() {
+    "use cache: private"
+
+    const session = await auth()
+
+    if (!session?.user) {
+        redirect("/login")
+    }
+
+    return {
+        name: session.user.name ?? "User",
+        email: session.user.email ?? "",
+        avatar: session.user.image ?? "",
+    }
+}
