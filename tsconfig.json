@@ -29,6 +29,7 @@
     "**/*.tsx",
     ".next/types/**/*.ts",
     ".next/dev/types/**/*.ts",
+    "**/*.d.ts",
     "**/*.mts"
 , "app/(auth)/login/page copy.tsx"  ],
   "exclude": ["node_modules"]

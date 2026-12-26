@@ -1,9 +1,6 @@
 import {
     LayoutDashboardIcon,
     ListIcon,
-    ChartBarIcon,
-    FolderIcon,
-    UsersIcon,
 } from "lucide-react"
 
 export const navMain = [
@@ -13,23 +10,8 @@ export const navMain = [
         icon: LayoutDashboardIcon,
     },
     {
-        title: "Lifecycle",
-        url: "/dashboard/tasks",
+        title: "Tasks",
+        url: "/task",
         icon: ListIcon,
-    },
-    {
-        title: "Analytics",
-        url: "/dashboard/analytics",
-        icon: ChartBarIcon,
-    },
-    {
-        title: "Projects",
-        url: "/dashboard/projects",
-        icon: FolderIcon,
-    },
-    {
-        title: "Team",
-        url: "/dashboard/team",
-        icon: UsersIcon,
     },
 ]

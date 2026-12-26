@@ -20,8 +20,8 @@ const initialState = {
 export function LoginForm() {
     
     const [state, formAction, pending] = useActionState(
-            loginUser,
-            initialState
+        loginUser,
+        initialState
     );
     
     return (

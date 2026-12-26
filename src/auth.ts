@@ -80,13 +80,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                         );
                     }
 
-                    console.log("LOGIN CHECK:", {
-                        email,
-                        userFound: !!user,
-                        hasPassword: !!user?.password,
-                        isPasswordValid,
-                    });
-
                     // Email tidak terdaftar, password kosong, atau password salah.
                     if (!user || !user.password || !isPasswordValid) {
                         const failedAttempts = currentAttempts + 1;
@@ -101,8 +94,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                                         : null,
                             },
                         });
-
-                        console.log("LOGIN ATTEMPT UPDATED:", failedAttempts);
 
                         return null;
                     }
@@ -123,7 +114,6 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
                     };
                 });
             },
-
 
         }),
     ],

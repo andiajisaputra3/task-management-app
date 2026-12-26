@@ -8,11 +8,12 @@ export async function getCurrentUser() {
 
     const session = await auth()
 
-    if (!session?.user) {
+    if (!session?.user?.id) {
         redirect("/login")
     }
 
     return {
+        id: session.user.id,
         name: session.user.name ?? "User",
         email: session.user.email ?? "",
         avatar: session.user.image ?? "",
