@@ -34,7 +34,7 @@ export function AppSidebar({ user, ...props }: AppSidebarProps) {
               render={<a href="#" />}
             >
               <CommandIcon className="size-5!" />
-              <span className="text-base font-semibold">Acme Inc.</span>
+              <span className="text-base font-semibold">Task Management</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>

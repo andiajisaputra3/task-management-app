@@ -1,12 +1,16 @@
 import { ChartAreaInteractive } from "@/components/chart-area-interactive"
-import { DataTable } from "@/components/data-table"
 import { SectionCards } from "@/components/section-cards"
 
-import data from "./data.json"
-import {getCurrentUser} from "@/lib/get-current-user"
+import { getCurrentUser } from "@/lib/get-current-user"
+import { Suspense } from "react"
+import { connection } from "next/server"
+import { getTaskChartData } from "./statistics"
 
-export default async function DashboardPage() {
-    const user = await getCurrentUser()
+export async function DashboardContent() {
+    await connection();
+    
+    const user = await getCurrentUser();
+    const chartData = await getTaskChartData();
 
     return (
         <>
@@ -20,10 +24,17 @@ export default async function DashboardPage() {
             <div className="flex flex-col gap-4 py-4 md:gap-6 md:py-6">
                 <SectionCards />
                 <div className="px-4 lg:px-6">
-                    <ChartAreaInteractive />
+                    <ChartAreaInteractive data={chartData} />
                 </div>
-                <DataTable data={data} />
             </div>
         </>
+    )
+}
+
+export default function DashboardPage() {
+    return (
+        <Suspense fallback={<div className="flex-1" />}>
+            <DashboardContent />
+        </Suspense>
     )
 }
