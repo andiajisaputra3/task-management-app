@@ -3,6 +3,7 @@
 import type { Task } from '@/generated/prisma/client';
 import { EditTaskDialog } from './edit/edit-task-dialog';
 import { DeleteTaskDialog } from './delete/delete-task-dialog';
+import { UpdateStatus } from './update-status/update-status';
 
 type TaskListProps = {
     tasks: Task[]
@@ -55,26 +56,35 @@ export default function TaskList({ tasks }: TaskListProps) {
                                         )}
                                     </div>
 
-                                    <span className="rounded-md bg-muted px-2 py-1 text-xs whitespace-nowrap">
-                                        {task.status.replace("_", " ")}
+                                    <span
+                                        className={`rounded-md px-2 py-1 text-xs whitespace-nowrap font-medium
+                                            ${task.status === "TODO" && "bg-orange-100 text-orange-700"}
+                                            ${task.status === "IN_PROGRESS" && "bg-blue-100 text-blue-700"}
+                                            ${task.status === "DONE" && "bg-green-100 text-green-700"}
+                                        `}
+                                    >
+                                        {task.status.replace("_", " ").toUpperCase()}
                                     </span>
                                 </div>
 
-                                <div className="space-y-4 flex flex-col md:flex-row md:items-center md:justify-between">
-                                    <div className="flex flex-wrap items-center gap-3 text-xs">
-                                        <span className="rounded-md border px-2 py-1">
-                                            Priority: {task.priority}
-                                        </span>
+                                <div className="flex flex-wrap items-center gap-3 text-xs">
+                                    <span className="rounded-md border px-2 py-1">
+                                        Priority: {task.priority}
+                                    </span>
 
-                                        <span className="text-muted-foreground">
-                                            {date}
-                                        </span>
-                                    </div>
+                                    <span className="text-muted-foreground">
+                                        {date}
+                                    </span>
+                                </div>
 
-                                    <div className="flex items-center gap-4">
-                                        <EditTaskDialog task={task} />
-                                        <DeleteTaskDialog task={task} />
-                                    </div>
+                                <div className="flex flex-wrap items-center gap-2">
+                                    <UpdateStatus
+                                        key={`${task.id}-${task.status}`}
+                                        taskId={task.id}
+                                        status={task.status}
+                                    />
+                                    <EditTaskDialog task={task} />
+                                    <DeleteTaskDialog task={task} />
                                 </div>
                             </div>
                         )
